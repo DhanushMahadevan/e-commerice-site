@@ -2,12 +2,24 @@ NAT
 
 create public (igw) & private instances (nat) with distinct route table 
 
-Note :while creating nat, should select public subnet and connectivity as public and to attach in private route table.
+1. while creating nat, should select public subnet and connectivity as public and to attach in private route table.
+
+2. It will create a elastic ip which associated with private subnets ec2.
+
+3. Ping google.com from private-server. it will work.
+
+3. After decommission the NAT gateway, Please release the elastic ip.. Otherwise, it will costs $0.005 per hour. We can route in private route table as blackhole which we have configured.
+
+
 
 Refer this link for basic of NAT : https://cloudbuild.co.uk/azure-nat-gateway-explained/
 
+
+Note : 
 
 AZURE:
 
 -----------------------------------
 Important Note : We don't map public subnet in  nat gatewat as aws
+
+By Default, Azure doesn't support icmp procotol to test the connectivity using NAT gateway
